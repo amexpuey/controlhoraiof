@@ -1,3 +1,12 @@
+import imgMarcoLegal from '@/assets/inwout/inwout-marco-legal.webp.asset.json';
+import imgMetodos from '@/assets/inwout/inwout-metodos.webp.asset.json';
+import imgGeofence from '@/assets/inwout/inwout-geofence.webp.asset.json';
+import imgAi from '@/assets/inwout/inwout-inwout-ai.webp.asset.json';
+import imgMisHoras from '@/assets/inwout/inwout-mis-horas.webp.asset.json';
+import imgAusencias from '@/assets/inwout/inwout-ausencias.webp.asset.json';
+import imgInformes from '@/assets/inwout/inwout-informes.webp.asset.json';
+import imgCierre from '@/assets/inwout/inwout-cierre.webp.asset.json';
+
 /**
  * Contenido documentado de las fichas modelo. Cada afirmación remite a una fuente
  * pública del propio fabricante (índice en `sources`). No incluye precios de terceros,
@@ -21,16 +30,14 @@ export const solutionProfiles: Record<string, SolutionProfile> = {
     summary:
       'INWOUT es un software de control horario para empresas que reúne en una misma plataforma el fichaje, los permisos y ausencias, los informes y el registro de jornada.',
     gallery: [
-      {
-        src: 'https://cdn.prod.website-files.com/5ea5f48af0e20846c0564597/683aad954b25fe9ea40e2a39_control.png',
-        alt: 'Imagen de INWOUT con el aviso de entrada, la app móvil, el panel de equipo, el teclado PIN y un lector de tarjetas',
-        caption: 'Imagen del fabricante: aviso de entrada en el centro de trabajo, app móvil, panel de equipo, teclado PIN y lector de tarjetas.',
-      },
-      {
-        src: '/lovable-uploads/inwout-home.png',
-        alt: 'Portada de la web de INWOUT',
-        caption: 'Portada de inwout.com, con los avisos de entrada y salida de un centro de trabajo.',
-      },
+      { src: imgMarcoLegal.url, alt: 'Comparación entre una hoja de cálculo de registro con huecos y el cierre mensual de INWOUT', caption: 'Imagen del fabricante: del registro en una hoja de cálculo al cierre del mes, con las horas y las incidencias de cada persona.' },
+      { src: imgMetodos.url, alt: 'Tablet con teclado PIN, app móvil, lector de tarjetas y portal web de INWOUT', caption: 'Imagen del fabricante: métodos de fichaje con tablet y PIN, app móvil, tarjeta y portal web.' },
+      { src: imgGeofence.url, alt: 'Mapa con la zona de un centro de trabajo y la app móvil con la entrada automática', caption: 'Imagen del fabricante: entrada registrada de forma automática al llegar a la zona del centro de trabajo.' },
+      { src: imgAi.url, alt: 'Conversación con INWOUT AI sobre permisos pendientes del equipo', caption: 'Imagen del fabricante: INWOUT AI consulta los permisos pendientes y aprueba una solicitud tras la validación de quien tiene permiso.' },
+      { src: imgMisHoras.url, alt: 'Registro horario en la app móvil y tarjeta de corrección de un fichaje', caption: 'Imagen del fabricante: registro horario del empleado con su bolsa de horas y corrección de un fichaje pendiente de validar.' },
+      { src: imgAusencias.url, alt: 'Calendario de permisos en la app móvil y solicitud de asuntos propios', caption: 'Imagen del fabricante: calendario de permisos y solicitud pendiente de aprobación.' },
+      { src: imgInformes.url, alt: 'Informe de registro de la jornada laboral y pantalla de informes mensuales', caption: 'Imagen del fabricante: informe mensual de registro de jornada y pantalla de informes con su estado.' },
+      { src: imgCierre.url, alt: 'App móvil de INWOUT con el tiempo trabajado y resumen del mes cerrado', caption: 'Imagen promocional del fabricante: app móvil con el tiempo trabajado y resumen del mes cerrado.' },
     ],
     features: [
       { title: 'Métodos de fichaje', text: 'Cinco métodos que se asignan por empleado, equipo o centro: geofence automático, app móvil con GPS, portal web, teclado PIN en un dispositivo compartido y tarjeta RFID.', source: 0 },
