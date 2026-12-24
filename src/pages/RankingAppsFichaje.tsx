@@ -24,46 +24,34 @@ function RankingRow({ app }: { app: RankedApp }) {
   }
 
   return (
-    <li className="ed-rule-top grid grid-cols-[2.5rem_1fr] sm:grid-cols-[4rem_1fr] gap-x-3 py-6 sm:py-7">
-      <span className="ed-mono ed-ink-3 text-sm sm:text-base pt-1" aria-label={`Posición ${app.position}`}>
-        {String(app.position).padStart(2, '0')}
-      </span>
-
-      <div className="min-w-0">
-        <div className="flex items-center gap-3">
-          <div className="ed-logo w-10 h-10 shrink-0 overflow-hidden flex items-center justify-center">
+    <li className="rk-card">
+      <div className="rk-card-body">
+        <div className="rk-card-heading">
+          <div className="rk-logo">
             {d?.logo_url && d.logo_url !== '/placeholder.svg' ? (
-              <img src={d.logo_url} alt="" className="w-full h-full object-contain" loading="lazy" />
-            ) : (
-              <Clock className="h-5 w-5 ed-ink-3" aria-hidden="true" />
-            )}
+              <img src={d.logo_url} alt="" loading="lazy" />
+            ) : <Clock className="h-7 w-7 rk-muted" aria-hidden="true" />}
           </div>
-          <div className="min-w-0">
-            <h3 className="text-xl sm:text-2xl leading-tight">{app.title}</h3>
+          <div className="rk-product-name">
+            <p className="rk-position">{String(app.position).padStart(2, '0')} · Software de control horario</p>
+            <h3><Link to={`/directorio/${app.slug}`}>{app.title}</Link></h3>
             {(isInwout || app.isDraft) && (
-              <p className="ed-ink-3 text-sm">
-                {[isInwout && 'Nuestro producto', app.isDraft && 'Ficha en revisión'].filter(Boolean).join(' · ')}
-              </p>
+              <p className="rk-status">{[isInwout && 'Nuestro producto', app.isDraft && 'Ficha en revisión'].filter(Boolean).join(' · ')}</p>
             )}
           </div>
+          <Link to={`/directorio/${app.slug}`} className="rk-action">Ver ficha completa <span aria-hidden="true">→</span></Link>
         </div>
-
-        <p className="ed-ink-2 mt-3 max-w-[68ch] line-clamp-3">{description}</p>
-
+        <p className="rk-description">{description}</p>
         {facts.length > 0 && (
-          <p className="ed-mono ed-ink-2 text-[13px] mt-3">{facts.join(' · ')}</p>
+          <div className="rk-facts">
+            <p className="rk-label">Datos disponibles</p>
+            <p>{facts.join(' · ')}</p>
+          </div>
         )}
-
-        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-          <Link to={`/directorio/${app.slug}`} className="ed-link">
-            Ver ficha completa →
-          </Link>
-          {isInwout && (
-            <a href="https://inwout.com" target="_blank" rel="noopener noreferrer" className="ed-link">
-              Prueba gratis ↗
-            </a>
-          )}
-        </p>
+      </div>
+      <div className="rk-card-footer">
+        <Link to={`/directorio/${app.slug}`} className="rk-link">Información del producto</Link>
+        {isInwout && <a href="https://inwout.com" target="_blank" rel="noopener noreferrer" className="rk-link">Prueba gratis ↗</a>}
       </div>
     </li>
   );
@@ -96,53 +84,55 @@ export default function RankingAppsFichaje() {
         jsonLd={jsonLd}
       />
 
-      <div className="ed min-h-screen">
-        <div className="max-w-3xl mx-auto px-5 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-24">
-          <header className="pb-10 sm:pb-14">
-            <BreadcrumbNav
-              items={[
-                { label: 'Inicio', href: '/' },
-                { label: '10 software de control horario comparados', href: '/ranking-apps-fichaje' },
-              ]}
-            />
-            <h1 className="text-4xl sm:text-5xl md:text-6xl leading-[1.05] mt-8 max-w-[16ch]">
-              10 software de control horario comparados
-            </h1>
-            <p className="ed-ink-2 text-lg mt-5">
-              Selección de apps del directorio FichajeEmpresas.es
-            </p>
-            <p className="mt-2">
-              El orden lo decide INWOUT, que aparece en esta lista.
-            </p>
+      <div className="rk-catalog min-h-screen">
+        <div className="rk-container">
+          <header className="rk-header">
+            <BreadcrumbNav items={[
+              { label: 'Inicio', href: '/' },
+              { label: '10 software de control horario comparados', href: '/ranking-apps-fichaje' },
+            ]} />
+            <h1>10 software de control horario comparados</h1>
+            <p>Selección de apps del directorio FichajeEmpresas.es</p>
+            <p className="rk-muted">El orden lo decide INWOUT, que aparece en esta lista.</p>
           </header>
-
-          {isLoading ? (
-            <div className="ed-rule-strong flex items-center py-16">
-              <Loader2 className="h-6 w-6 animate-spin ed-ink-3" aria-label="Cargando" />
-            </div>
-          ) : filtered.length === 0 ? (
-            <p className="ed-rule-strong ed-ink-2 py-10">
-              No hay apps que coincidan con este filtro.
-            </p>
-          ) : (
-            <ol className="ed-rule-strong list-none m-0 p-0 [&>li:first-child]:border-t-0">
-              {filtered.map(app => (
-                <RankingRow key={app.slug} app={app} />
-              ))}
-            </ol>
-          )}
-
-          <section className="ed-rule-strong mt-4 pt-8">
-            <h2 className="text-2xl sm:text-3xl leading-tight">¿No encuentras tu app?</h2>
-            <p className="ed-ink-2 mt-2">
-              Sugiere una app de fichaje y la añadiremos al directorio
-            </p>
-            <p className="mt-4">
-              <a href="mailto:hola@fichajeempresas.es?subject=Sugerir app de fichaje" className="ed-link">
-                Sugiere una app →
-              </a>
-            </p>
-          </section>
+          <div className="rk-section-bar">
+            <span>Todos los productos</span>
+            <Link to="/directorio" className="rk-link">Ver directorio completo →</Link>
+          </div>
+          <div className="rk-layout">
+            <aside className="rk-sidebar" aria-label="Sobre esta selección">
+              <section>
+                <h2>Sobre esta selección</h2>
+                <p>Una selección de software de control horario para empresas.</p>
+                <p>Consulta la ficha de cada programa para conocer la información disponible.</p>
+              </section>
+              <section>
+                <h2>Quién edita</h2>
+                <p>INWOUT edita este directorio y decide el orden de la lista. Su programa se identifica como producto propio.</p>
+                <Link to="/aviso-legal" className="rk-link">Aviso legal ↗</Link>
+              </section>
+              <section>
+                <h2>¿Falta un programa?</h2>
+                <p>Puedes sugerir una app de fichaje para el directorio.</p>
+                <a href="mailto:hola@fichajeempresas.es?subject=Sugerir app de fichaje" className="rk-link">Sugiere una app →</a>
+              </section>
+            </aside>
+            <main className="rk-products" aria-label="Software comparados">
+              <div className="rk-results-heading">
+                <h2>Software de control horario</h2>
+                <span>Orden: selección de INWOUT</span>
+              </div>
+              {isLoading ? (
+                <div className="rk-loading"><Loader2 className="h-6 w-6 animate-spin" aria-label="Cargando" /></div>
+              ) : filtered.length === 0 ? (
+                <p>No hay apps que coincidan con este filtro.</p>
+              ) : (
+                <ol className="rk-list">
+                  {filtered.map(app => <RankingRow key={app.slug} app={app} />)}
+                </ol>
+              )}
+            </main>
+          </div>
         </div>
       </div>
     </>
