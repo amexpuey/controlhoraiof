@@ -16,40 +16,9 @@ import { SolutionSocialLinks } from '@/components/solution/SolutionSocialLinks';
 import { SolutionGallery } from '@/components/solution/SolutionGallery';
 import { SolutionProfileSections } from '@/components/solution/SolutionProfileSections';
 import { solutionProfiles } from '@/data/solutionProfiles';
-import type { SolutionProfile } from '@/data/solutionProfiles';
 import { isSponsored, outboundRel } from '@/lib/outboundLinks';
+import { FactorialInwoutComparison } from '@/components/comparison/FactorialInwoutComparison';
 import { AppHeader } from '@/components/layout/AppHeader';
-
-// Match documented topics, not database flags: missing documentation is not a negative claim.
-const factorialComparison = [
-  { label: 'Métodos de fichaje', factorial: 'Métodos de fichaje', inwout: 'Métodos de fichaje' },
-  { label: 'Ubicación al fichar', factorial: 'Geolocalización', inwout: 'Métodos de fichaje' },
-  { label: 'Seguimiento del equipo', factorial: 'Seguimiento del equipo', inwout: 'Panel en tiempo real' },
-  { label: 'Vacaciones y ausencias', factorial: 'Vacaciones y ausencias', inwout: 'Permisos y ausencias' },
-  { label: 'Informes y exportación', factorial: 'Informes', inwout: 'Informes' },
-  { label: 'Web y móvil', factorial: 'Dónde se usa', inwout: 'Dónde se usa' },
-  { label: 'Dispositivos de fichaje', factorial: 'Dispositivo compartido', inwout: 'Terminales' },
-  { label: 'Ayuda', factorial: 'Ayuda', inwout: 'Ayuda' },
-  { label: 'Fichaje sin conexión', factorial: 'Fichaje sin conexión', inwout: '' },
-  { label: 'Horas por proyecto', factorial: 'Horas por proyecto', inwout: '' },
-  { label: 'IA mediante MCP', factorial: '', inwout: 'Aplicaciones compatibles' },
-];
-
-function DocumentedCell({ profile, topic, slug, name }: {
-  profile: SolutionProfile; topic: string; slug: string; name: string;
-}) {
-  const item = [...profile.features, ...profile.setup, ...(profile.extra?.flatMap(section => section.items) || [])]
-    .find(entry => entry.title === topic);
-  const source = item ? profile.sources[item.source] : undefined;
-  if (!item || !source) return <>Sin dato</>;
-  return <>
-    {item.text}{' '}
-    <a href={source.url} target="_blank" rel={outboundRel(slug, 'source')} className="rk-ref"
-      aria-label={`Fuente de ${name}: ${source.label}`}>
-      [{name} {item.source + 1}]
-    </a>
-  </>;
-}
 
 export default function SolutionPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -199,12 +168,9 @@ export default function SolutionPage() {
                   <CardTitle>Comparativa rápida: {solution.title} vs INWOUT</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {slug === 'factorial' && <p className="text-sm text-muted-foreground mb-4">
-                    Información documentada en ambas fichas, comprobada el {solutionProfiles.factorial.checkedOn}.
-                    Cada cita enlaza a la fuente del fabricante. «Sin dato» significa que falta una fuente en la ficha, no que el producto carezca de esa función.
-                  </p>}
+                  {slug === 'factorial' ? <FactorialInwoutComparison /> : (
                   <div className="overflow-x-auto">
-                    <table className={`w-full text-sm ${slug === 'factorial' ? 'min-w-[520px] table-fixed' : ''}`} aria-label={`Comparativa rápida: ${solution.title} vs INWOUT`}>
+                    <table className="w-full text-sm" aria-label={`Comparativa rápida: ${solution.title} vs INWOUT`}>
                       <thead>
                         <tr className="border-b">
                           <th className="text-left py-2 pr-4 text-muted-foreground font-medium">Funcionalidad</th>
@@ -213,17 +179,7 @@ export default function SolutionPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {slug === 'factorial' ? factorialComparison.map(row => (
-                          <tr key={row.label} className="border-b border-border/50 align-top">
-                            <th scope="row" className="text-left py-4 pr-4 text-muted-foreground font-medium">{row.label}</th>
-                            <td className="text-left py-4 px-4 leading-relaxed break-words">
-                              <DocumentedCell profile={solutionProfiles.factorial} topic={row.factorial} slug="factorial" name="Factorial" />
-                            </td>
-                            <td className="text-left py-4 px-4 leading-relaxed break-words">
-                              <DocumentedCell profile={solutionProfiles.inwout} topic={row.inwout} slug="inwout" name="INWOUT" />
-                            </td>
-                          </tr>
-                        )) : featureKeys.slice(0, 10).map(key => (
+                        {featureKeys.slice(0, 10).map(key => (
                           <tr key={key} className="border-b border-border/50">
                             <td className="py-2 pr-4 text-muted-foreground">{key.replace('has_', '').replace(/_/g, ' ')}</td>
                             <td className="text-center py-2 px-4">{cell(sol[key], isOwn)}</td>
@@ -233,6 +189,7 @@ export default function SolutionPage() {
                       </tbody>
                     </table>
                   </div>
+                  )}
                   <div className="mt-4">
                     <Button asChild size="sm" variant="outline">
                       <Link to={`/comparar/${slug}-vs-inwout`}>

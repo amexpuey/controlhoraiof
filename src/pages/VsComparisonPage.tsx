@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Check, X, ExternalLink } from 'lucide-react';
+import { FactorialInwoutComparison } from '@/components/comparison/FactorialInwoutComparison';
 import { OwnProductBadge, isOwnProduct } from '@/components/OwnProductBadge';
 
 export default function VsComparisonPage() {
@@ -44,6 +45,8 @@ export default function VsComparisonPage() {
 
   const s1Features = featureKeys.filter(k => s1[k]);
   const s2Features = featureKeys.filter(k => s2[k]);
+
+  const isFactorialInwout = [slug1, slug2].includes('factorial') && [slug1, slug2].includes('inwout');
 
   const isInwoutInComparison = isOwnProduct(sol1.slug) || isOwnProduct(sol2.slug);
 
@@ -87,7 +90,7 @@ export default function VsComparisonPage() {
                   {isOwnProduct(sol.slug) && sol.is_free && <Badge variant="secondary">Gratis</Badge>}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
-                  {(featureKeys.filter(k => (sol as Record<string, unknown>)[k])).length} funcionalidades
+                  {isFactorialInwout ? 'Información documentada con fuentes' : `${(featureKeys.filter(k => (sol as Record<string, unknown>)[k])).length} funcionalidades`}
                 </p>
               </CardContent>
             </Card>
@@ -100,6 +103,7 @@ export default function VsComparisonPage() {
             <CardTitle>Comparativa de funcionalidades</CardTitle>
           </CardHeader>
           <CardContent>
+            {isFactorialInwout ? <FactorialInwoutComparison firstSlug={slug1} /> : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
@@ -124,6 +128,7 @@ export default function VsComparisonPage() {
                 </tbody>
               </table>
             </div>
+            )}
           </CardContent>
         </Card>
 
@@ -134,6 +139,7 @@ export default function VsComparisonPage() {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground">
+              {isFactorialInwout ? <>Esta comparación recoge información documentada, no una puntuación ni un recuento completo de funcionalidades. Consulta las fuentes y las condiciones de cada fabricante.</> : <>
               <strong>{sol1.title}</strong> ofrece {s1Features.length} funcionalidades mientras que{' '}
               <strong>{sol2.title}</strong> ofrece {s2Features.length}.{' '}
               {!isInwoutInComparison && (
@@ -143,6 +149,7 @@ export default function VsComparisonPage() {
                   (nuestro producto).
                 </>
               )}
+              </>}
             </p>
           </CardContent>
         </Card>
