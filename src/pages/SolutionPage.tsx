@@ -13,6 +13,10 @@ import { OwnProductBadge, isOwnProduct } from '@/components/OwnProductBadge';
 
 import { SolutionHero } from '@/components/solution/SolutionHero';
 import { SolutionSocialLinks } from '@/components/solution/SolutionSocialLinks';
+import { SolutionGallery } from '@/components/solution/SolutionGallery';
+import { SolutionProfileSections } from '@/components/solution/SolutionProfileSections';
+import { solutionProfiles } from '@/data/solutionProfiles';
+import { isSponsored, outboundRel } from '@/lib/outboundLinks';
 
 export default function SolutionPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -63,6 +67,8 @@ export default function SolutionPage() {
   const heroImage = slug === 'inwout'
     ? '/lovable-uploads/inwout-home.png'
     : screenshotUrl || ogImage || solution.img_url;
+  const profile = slug ? solutionProfiles[slug] : undefined;
+  const sponsored = isSponsored(slug);
 
   return (
     <div className="rk-catalog rk-detail min-h-screen">
@@ -84,7 +90,7 @@ export default function SolutionPage() {
           {/* Main content */}
           <div className="rk-detail-main">
             {/* Screenshot hero */}
-            {heroImage && (
+            {!profile && heroImage && (
               <div className="rk-detail-screenshot">
                 <img
                   src={heroImage}
@@ -100,31 +106,35 @@ export default function SolutionPage() {
 
             {/* Social links */}
             {social && Object.keys(social).length > 0 && (
-              <SolutionSocialLinks social={social} />
+              <SolutionSocialLinks social={social} slug={slug} />
             )}
 
             <p className="text-muted-foreground leading-relaxed">
-              {solution.long_description || solution.description}
+              {profile?.summary || solution.long_description || solution.description}
             </p>
 
             {solution.url && (
               <Button variant="outline" asChild>
-                <a href={solution.redirect_url || solution.url} target="_blank" rel="noopener noreferrer" className="gap-2">
+                <a href={solution.redirect_url || solution.url} target="_blank" rel={outboundRel(slug)} className="gap-2">
                   <Globe className="h-4 w-4" />
                   Visitar web
                 </a>
               </Button>
             )}
+            {sponsored && <p className="rk-sponsored">Patrocinado</p>}
+
+            {profile && <SolutionGallery images={profile.gallery} />}
+            {profile && <SolutionProfileSections slug={slug || ''} title={solution.title || ''} profile={profile} />}
 
             {/* Features */}
-            <Card className="rk-detail-panel">
+            {!profile && <Card className="rk-detail-panel">
               <CardHeader>
                 <CardTitle>Funcionalidades</CardTitle>
               </CardHeader>
               <CardContent>
                 <FeatureChecklist company={sol} showMissing={isOwn} />
               </CardContent>
-            </Card>
+            </Card>}
 
             {/* Pricing */}
             <Card className="rk-detail-panel">

@@ -3,6 +3,7 @@ import { Clock } from 'lucide-react';
 import type { Database } from '@/integrations/supabase/types';
 import { isOwnProduct } from '@/components/OwnProductBadge';
 import { trackExternalLinkClick } from '@/lib/analytics';
+import { isSponsored, outboundRel } from '@/lib/outboundLinks';
 
 type Company = Database['public']['Tables']['companies']['Row'];
 
@@ -44,6 +45,7 @@ export function SolutionCard({ solution }: SolutionCardProps) {
           <div className="rk-product-name">
             <p className="rk-position">Software de control horario</p>
             <h3><Link to={`/directorio/${solution.slug}`}>{solution.title}</Link></h3>
+            {isSponsored(solution.slug) && <p className="rk-status">Patrocinado</p>}
             {isInwout && <p className="rk-status">Nuestro producto{solution.is_free && ' · Gratis'}</p>}
           </div>
           <Link to={`/directorio/${solution.slug}`} className="rk-action">Ver ficha <span aria-hidden="true">→</span></Link>
@@ -61,7 +63,7 @@ export function SolutionCard({ solution }: SolutionCardProps) {
       <div className="rk-card-footer">
         <Link to={`/directorio/${solution.slug}`} className="rk-link">Información del producto</Link>
         {solution.url && (
-          <a href={solution.redirect_url || solution.url} target="_blank" rel="noopener noreferrer" className="rk-link" onClick={() => trackExternalLinkClick(solution.slug || '', solution.title, solution.redirect_url || solution.url || '')}>
+          <a href={solution.redirect_url || solution.url} target="_blank" rel={outboundRel(solution.slug)} className="rk-link" onClick={() => trackExternalLinkClick(solution.slug || '', solution.title, solution.redirect_url || solution.url || '')}>
             Visitar web <span aria-hidden="true">↗</span>
           </a>
         )}
