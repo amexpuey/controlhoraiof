@@ -7,7 +7,8 @@ import {
   BookOpen, 
   LayoutGrid, 
   X, 
-  FileText
+  FileText,
+  ListOrdered
 } from "lucide-react";
 
 interface MobileMenuProps {
@@ -19,6 +20,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const menuItems = [
     { label: 'Inicio', href: '/', icon: Home },
     { label: 'Directorio', href: '/directorio', icon: LayoutGrid },
+    { label: 'Comparativa', href: '/ranking-apps-fichaje', icon: ListOrdered },
     { label: 'Plantillas', href: '/plantillas', icon: FileText },
     { label: 'Blog', href: '/blog', icon: BookOpen },
   ];

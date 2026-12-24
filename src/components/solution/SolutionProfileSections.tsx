@@ -28,6 +28,13 @@ export function SolutionProfileSections({ slug, title, profile }: { slug: string
         <h2>Uso e implantación</h2>
         <Items items={profile.setup} />
       </section>
+      {profile.extra?.map(section => (
+        <section className="rk-profile-panel" key={section.title}>
+          <h2>{section.title}</h2>
+          {section.intro && <p className="rk-profile-intro">{section.intro}</p>}
+          <Items items={section.items} />
+        </section>
+      ))}
       <section className="rk-profile-panel">
         <h2>Fuentes</h2>
         <p className="rk-profile-note">

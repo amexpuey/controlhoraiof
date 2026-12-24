@@ -17,6 +17,7 @@ import { SolutionGallery } from '@/components/solution/SolutionGallery';
 import { SolutionProfileSections } from '@/components/solution/SolutionProfileSections';
 import { solutionProfiles } from '@/data/solutionProfiles';
 import { isSponsored, outboundRel } from '@/lib/outboundLinks';
+import { AppHeader } from '@/components/layout/AppHeader';
 
 export default function SolutionPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -78,6 +79,8 @@ export default function SolutionPage() {
         canonical={`https://fichajeempresas.es/directorio/${slug}`}
         jsonLd={jsonLd}
       />
+
+      <AppHeader />
 
       <div className="rk-container">
         <BreadcrumbNav items={[

@@ -1,65 +1,44 @@
-
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Menu } from "lucide-react";
-import { Button } from "../ui/button";
 import { useState } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { MobileMenu } from "./MobileMenu";
-import logoText from "@/assets/fichajeempresas-text.png";
+
+const LINKS = [
+  { label: "Directorio", to: "/directorio" },
+  { label: "Comparativa", to: "/ranking-apps-fichaje" },
+  { label: "Plantillas", to: "/plantillas" },
+  { label: "Blog", to: "/blog" },
+];
+
+export function Wordmark() {
+  return (
+    <span className="fe-wordmark">
+      Fichaje<span>Empresas.es</span>
+    </span>
+  );
+}
 
 export function AppHeader() {
-  const isMobile = useIsMobile();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="h-16 border-b flex items-center justify-between px-4 md:px-6 shadow-md z-10 relative" style={{ background: "var(--dark)" }}>
-      <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-        <img src={logoText} alt="FichajeEmpresas.es" className="h-5" />
-      </Link>
-      
-      {isMobile ? (
-        <>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="text-white"
-            onClick={() => setMenuOpen(true)}
-          >
-            <Menu className="h-5 w-5" />
-          </Button>
-          <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
-        </>
-      ) : (
-        <div className="flex items-center gap-4">
-          <Link 
-            to="/directorio" 
-            className="text-sm font-medium transition-colors"
-            style={{ color: "var(--dark-muted)" }}
-            onMouseEnter={e => (e.currentTarget.style.color = "var(--dark-text)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "var(--dark-muted)")}
-          >
-            Directorio
-          </Link>
-          <Link 
-            to="/plantillas" 
-            className="text-sm font-medium transition-colors"
-            style={{ color: "var(--dark-muted)" }}
-            onMouseEnter={e => (e.currentTarget.style.color = "var(--dark-text)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "var(--dark-muted)")}
-          >
-            Plantillas
-          </Link>
-          <Link 
-            to="/blog" 
-            className="text-sm font-medium transition-colors"
-            style={{ color: "var(--dark-muted)" }}
-            onMouseEnter={e => (e.currentTarget.style.color = "var(--dark-muted)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "var(--dark-muted)")}
-          >
-            Blog
-          </Link>
-        </div>
-      )}
-    </div>
+    <header className="fe-chrome fe-header">
+      <div className="fe-header-inner">
+        <Link to="/" aria-label="FichajeEmpresas.es, inicio">
+          <Wordmark />
+        </Link>
+        <nav className="fe-nav" aria-label="Principal">
+          {LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+        <button type="button" className="fe-menu-button" aria-label="Abrir menú" onClick={() => setMenuOpen(true)}>
+          <Menu className="h-5 w-5" />
+        </button>
+        <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+      </div>
+    </header>
   );
 }

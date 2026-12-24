@@ -1,7 +1,7 @@
 # Disseny de FichajeEmpresas.es
 
 ## Abast
-Estil aplicat a `/ranking-apps-fichaje`, `/directorio` i `/directorio/:slug`. La resta de pàgines, el peu compartit i les eines publicades i incrustades a inwout.com queden com estan.
+Estil aplicat a `/ranking-apps-fichaje`, `/directorio`, `/directorio/:slug` i a la capçalera i el peu compartits de la marca. El contingut de la resta de pàgines i les eines publicades i incrustades a inwout.com queden com estan; les eines no mostren ni capçalera ni peu.
 
 ## Direcció
 El propietari ha rebutjat el disseny editorial anterior. La referència és la llista de programes de Capterra: directori pràctic, tipografia sans, columna lateral, fitxes amples amb contorn i accions visibles. Adaptar la composició, no copiar la marca, els textos o les valoracions de Capterra.
@@ -10,7 +10,9 @@ El propietari ha rebutjat el disseny editorial anterior. La referència és la l
 - IBM Plex Sans en títols, text i controls; títols de pes 600, cos 16 px amb interlínia 1.55.
 - Fons blanc, tinta gris fosc, línies grises i fons secundari gris molt clar.
 - Blau per als noms i enllaços; taronja per a l'acció principal de cada fitxa, igual per a totes les apps.
-- Tokens HSL a `src/index.css`, limitats a `.rk-catalog`.
+- Blau marí per al fons del peu, amb text blanc i el mateix taronja al botó.
+- Capçalera blanca amb línia inferior, marca en text («Fichaje» en tinta, «Empresas.es» en blau) i enllaç actiu amb línia blava.
+- Tokens HSL a `src/index.css`, limitats a `.rk-catalog` i `.fe-chrome` (capçalera i peu).
 
 ## Composició
 - Amplada màxima 1120 px. Capçalera esquerra, títol compacte i explicació breu.

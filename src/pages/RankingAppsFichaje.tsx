@@ -4,6 +4,7 @@ import { BreadcrumbNav } from '@/components/seo/BreadcrumbNav';
 import { useRankingApps, type RankedApp } from '@/hooks/useRankingApps';
 import { Loader2, Clock } from 'lucide-react';
 import { isOwnProduct } from '@/components/OwnProductBadge';
+import { AppHeader } from '@/components/layout/AppHeader';
 
 function RankingRow({ app }: { app: RankedApp }) {
   const d = app.dbData;
@@ -83,6 +84,8 @@ export default function RankingAppsFichaje() {
         canonical="https://fichajeempresas.es/ranking-apps-fichaje"
         jsonLd={jsonLd}
       />
+
+      <AppHeader />
 
       <div className="rk-catalog min-h-screen">
         <div className="rk-container">

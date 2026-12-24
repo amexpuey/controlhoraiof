@@ -1,11 +1,7 @@
 
 import { useState } from "react";
-import { Mail, Copyright, ExternalLink } from "lucide-react";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import logoText from "@/assets/fichajeempresas-text.png";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -39,99 +35,56 @@ export function Footer() {
   };
 
   return (
-    <footer style={{ background: "var(--dark)" }} className="mt-20 py-12 text-white">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {/* Brand */}
-          <div className="flex flex-col items-center md:items-start space-y-4">
-            <div className="flex items-center gap-3">
-              <img src={logoText} alt="FichajeEmpresas.es" className="h-6" />
-            </div>
-            <p className="text-sm max-w-md" style={{ color: "var(--dark-muted)" }}>
-              Encuentra tu app de registro horario de forma fácil y rápida.
-            </p>
+    <footer className="fe-chrome fe-footer">
+      <div className="fe-footer-inner">
+        <div className="fe-footer-grid">
+          <div>
+            <span className="fe-wordmark">Fichaje<span>Empresas.es</span></span>
+            <p>Encuentra tu app de registro horario de forma fácil y rápida.</p>
           </div>
 
-          {/* Quick Links */}
-          <div className="flex flex-col items-center md:items-start space-y-4">
-            <h3 className="font-semibold text-lg" style={{ color: "var(--dark-text)" }}>Enlaces Rápidos</h3>
-            <nav className="flex flex-col space-y-2">
-              <a href="/directorio" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Directorio de Apps
-              </a>
-              <a href="/plantillas" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Plantillas
-              </a>
-              <a href="/blog" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Blog
-              </a>
-              <a href="/compliance-checker" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Verificador de cumplimiento
-              </a>
+          <div>
+            <h3>Enlaces rápidos</h3>
+            <nav aria-label="Enlaces rápidos">
+              <a href="/directorio">Directorio de apps</a>
+              <a href="/plantillas">Plantillas</a>
+              <a href="/blog">Blog</a>
+              <a href="/compliance-checker">Verificador de cumplimiento</a>
             </nav>
           </div>
 
-          {/* Legal */}
-          <div className="flex flex-col items-center md:items-start space-y-4">
-            <h3 className="font-semibold text-lg" style={{ color: "var(--dark-text)" }}>Legal</h3>
-            <nav className="flex flex-col space-y-2">
-              <a href="/aviso-legal" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Aviso legal
-              </a>
-              <a href="/terminos" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Términos y Condiciones
-              </a>
-              <a href="/privacidad" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Política de Privacidad
-              </a>
-              <a href="/cookies" className="flex items-center transition-colors text-sm hover:opacity-80" style={{ color: "var(--dark-muted)" }}>
-                <ExternalLink className="h-4 w-4 mr-2" /> Política de Cookies
-              </a>
+          <div>
+            <h3>Legal</h3>
+            <nav aria-label="Legal">
+              <a href="/aviso-legal">Aviso legal</a>
+              <a href="/terminos">Términos y condiciones</a>
+              <a href="/privacidad">Política de privacidad</a>
+              <a href="/cookies">Política de cookies</a>
             </nav>
           </div>
-        </div>
 
-        {/* Newsletter */}
-        <div className="py-8" style={{ borderTop: "1px solid rgba(255,255,255,.10)" }}>
-          <div className="max-w-xl mx-auto text-center">
-            <h3 className="text-xl font-semibold mb-2" style={{ color: "var(--dark-text)" }}>Suscríbete a nuestro Newsletter</h3>
-            <p className="mb-4 text-sm" style={{ color: "var(--dark-muted)" }}>
-              Recibe consejos y novedades sobre el control horario digital para tu empresa
-            </p>
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <div className="relative flex-grow">
-                <Mail className="absolute left-3 top-2.5 h-4 w-4" style={{ color: "var(--dark-muted)" }} />
-                <Input
-                  type="email"
-                  placeholder="Tu correo electrónico"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="pl-10 h-10 text-sm"
-                  style={{ background: "rgba(255,255,255,.08)", borderColor: "rgba(255,255,255,.15)", color: "var(--dark-text)" }}
-                />
-              </div>
-              <Button 
-                type="submit"
-                disabled={isSubmitting}
-                className="text-sm h-10"
-                style={{ background: "var(--green)", color: "white" }}
-              >
+          <div>
+            <h3>Newsletter</h3>
+            <p>Consejos y novedades sobre el control horario digital para tu empresa.</p>
+            <form onSubmit={handleSubmit} className="fe-footer-form">
+              <input
+                type="email"
+                placeholder="Tu correo electrónico"
+                aria-label="Tu correo electrónico"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Enviando..." : "Suscribirse"}
-              </Button>
+              </button>
             </form>
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-8 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4" style={{ borderTop: "1px solid rgba(255,255,255,.10)" }}>
-          <div className="flex items-center space-x-2 text-sm" style={{ color: "var(--dark-muted)" }}>
-            <Copyright className="h-4 w-4" />
-            <span>FichajeEmpresas.es 2026</span>
-          </div>
-          <div className="flex items-center space-x-4 text-sm" style={{ color: "var(--dark-muted)" }}>
-            <span>Desarrollado con ♥ en España</span>
-          </div>
+        <div className="fe-footer-bottom">
+          <span>© FichajeEmpresas.es 2026</span>
+          <span>Desarrollado en España</span>
         </div>
       </div>
     </footer>

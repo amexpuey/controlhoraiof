@@ -19,3 +19,9 @@
 - [x] Aplicar el disseny Capterra al directori i les targetes.
 - [x] Aplicar-lo a les fitxes de cada app sense canviar les dades.
 - [x] Comprovar escriptori i mòbil; confirmar que les eines iframe queden intactes.
+
+## Fitxes i marca
+- [x] Secció «INWOUT AI mediante MCP» a la fitxa d'INWOUT, amb font.
+- [x] Capçalera i peu de la marca en estil Capterra.
+- [x] Fitxa de Factorial ampliada amb captures de pàgines públiques i fonts pròpies.
+- [ ] Captures reals de l'aplicació de Factorial (depèn de material autoritzat pel fabricant).
