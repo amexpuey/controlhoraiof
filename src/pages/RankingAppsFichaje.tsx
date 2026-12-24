@@ -2,167 +2,70 @@ import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { BreadcrumbNav } from '@/components/seo/BreadcrumbNav';
 import { useRankingApps, type RankedApp } from '@/hooks/useRankingApps';
-import { Check, X, ExternalLink, ArrowRight, MessageSquare, Loader2, Clock } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { OwnProductBadge, isOwnProduct } from '@/components/OwnProductBadge';
+import { Loader2, Clock } from 'lucide-react';
+import { isOwnProduct } from '@/components/OwnProductBadge';
 
-function SpecBadge({ ok, label }: { ok: boolean | null | undefined; label: string }) {
-  return (
-    <span
-      className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md font-medium"
-      style={{
-        background: ok ? 'var(--green-bg)' : 'var(--surface-alt)',
-        color: ok ? 'var(--green-dark)' : 'var(--text-muted)',
-      }}
-    >
-      {ok ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
-      {label}
-    </span>
-  );
-}
-
-function RankingCard({ app }: { app: RankedApp }) {
+function RankingRow({ app }: { app: RankedApp }) {
   const d = app.dbData;
   const isInwout = isOwnProduct(app.slug);
-  const highlight = false;
   const description = d?.description || 'En revisión';
   const price = d?.price_per_user_month ?? d?.pricing_starting_price ?? null;
   const hasFree = d?.free_plan === 'yes' || d?.is_free;
   const hasGeofence = d?.has_geofence;
   const hasCompliance = d?.has_time_tracking;
 
+  // Dades que es mostren: només les d'INWOUT (producte propi), tret del geovallat.
+  const facts: string[] = [];
+  if (!app.isDraft) {
+    if (isInwout) facts.push(hasFree ? 'Plan gratis' : 'Sin plan gratis');
+    if (hasGeofence) facts.push('Geovallado');
+    if (isInwout && hasCompliance) facts.push('RD 8/2019');
+    if (isInwout && price !== null) facts.push(price === 0 ? 'Gratis' : `${price}€/usuario`);
+  }
+
   return (
-    <div
-      className="relative overflow-hidden rounded-[var(--radius)] transition-all duration-200"
-      style={{
-        background: highlight
-          ? 'linear-gradient(135deg, #0A1628 0%, #0D2847 100%)'
-          : 'var(--white)',
-        border: highlight
-          ? '2px solid var(--green)'
-          : '1px solid var(--border)',
-        boxShadow: highlight
-          ? '0 0 30px -8px rgba(15,184,159,.2)'
-          : undefined,
-      }}
-      onMouseEnter={e => {
-        (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-        (e.currentTarget as HTMLElement).style.boxShadow = highlight
-          ? '0 0 40px -8px rgba(15,184,159,.3)'
-          : '0 8px 24px -6px rgba(0,0,0,.08)';
-      }}
-      onMouseLeave={e => {
-        (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
-        (e.currentTarget as HTMLElement).style.boxShadow = highlight
-          ? '0 0 30px -8px rgba(15,184,159,.2)'
-          : 'none';
-      }}
-    >
-      <div className="p-5 md:p-6 flex flex-col sm:flex-row gap-4 md:gap-6 items-start">
-        {/* Position */}
-        <div
-          className="flex items-center justify-center shrink-0 w-12 h-12 rounded-xl font-bold text-lg"
-          style={{
-            background: highlight ? 'var(--green)' : 'var(--surface-alt)',
-            color: highlight ? 'white' : 'var(--text)',
-          }}
-        >
-          #{app.position}
-        </div>
+    <li className="ed-rule-top grid grid-cols-[2.5rem_1fr] sm:grid-cols-[4rem_1fr] gap-x-3 py-6 sm:py-7">
+      <span className="ed-mono ed-ink-3 text-sm sm:text-base pt-1" aria-label={`Posición ${app.position}`}>
+        {String(app.position).padStart(2, '0')}
+      </span>
 
-        {/* Logo */}
-        <div
-          className="w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center"
-          style={{
-            background: highlight ? 'rgba(255,255,255,.1)' : 'var(--surface-alt)',
-            border: highlight ? '1px solid rgba(255,255,255,.15)' : '1px solid var(--border)',
-          }}
-        >
-          {d?.logo_url && d.logo_url !== '/placeholder.svg' ? (
-            <img src={d.logo_url} alt={app.title} className="w-full h-full object-contain" loading="lazy" />
-          ) : (
-            <Clock className="h-5 w-5" style={{ color: highlight ? 'var(--green)' : 'var(--text-muted)' }} />
-          )}
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <h3
-              className="text-base md:text-lg font-bold"
-              style={{ color: highlight ? 'white' : 'var(--text)' }}
-            >
-              {app.title}
-            </h3>
-            {isInwout && <OwnProductBadge />}
-            {app.isDraft && (
-              <span
-                className="text-[10px] font-medium px-2 py-0.5 rounded-full"
-                style={{
-                  background: 'var(--yellow-bg)',
-                  color: 'var(--yellow)',
-                  border: '1px solid rgba(245,166,35,.2)',
-                }}
-              >
-                Ficha en revisión
-              </span>
+      <div className="min-w-0">
+        <div className="flex items-center gap-3">
+          <div className="ed-logo w-10 h-10 shrink-0 overflow-hidden flex items-center justify-center">
+            {d?.logo_url && d.logo_url !== '/placeholder.svg' ? (
+              <img src={d.logo_url} alt="" className="w-full h-full object-contain" loading="lazy" />
+            ) : (
+              <Clock className="h-5 w-5 ed-ink-3" aria-hidden="true" />
             )}
           </div>
-
-          <p
-            className="text-sm line-clamp-2 mb-3"
-            style={{ color: highlight ? 'rgba(255,255,255,.6)' : 'var(--text-secondary)' }}
-          >
-            {description}
-          </p>
-
-          {/* Specs row */}
-          {!app.isDraft && (
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {isInwout && (hasFree ? <SpecBadge ok label="Plan gratis" /> : <SpecBadge ok={false} label="Sin plan gratis" />)}
-            {hasGeofence && <SpecBadge ok label="Geovallado" />}
-            {isInwout && hasCompliance && <SpecBadge ok label="RD 8/2019" />}
-            {isInwout && price !== null && (
-              <span
-                className="inline-flex items-center text-xs px-2 py-1 rounded-md font-medium"
-                style={{
-                  background: highlight ? 'rgba(15,184,159,.15)' : 'var(--surface-alt)',
-                  color: highlight ? 'var(--green-light)' : 'var(--text-secondary)',
-                }}
-              >
-                {price === 0 ? 'Gratis' : `${price}€/usuario`}
-              </span>
+          <div className="min-w-0">
+            <h3 className="text-xl sm:text-2xl leading-tight">{app.title}</h3>
+            {(isInwout || app.isDraft) && (
+              <p className="ed-ink-3 text-sm">
+                {[isInwout && 'Nuestro producto', app.isDraft && 'Ficha en revisión'].filter(Boolean).join(' · ')}
+              </p>
             )}
           </div>
-          )}
-
-          {/* CTAs */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="flex items-center gap-2 ml-auto">
-              <Button
-                variant={highlight ? 'default' : 'outline'}
-                size="sm"
-                asChild
-                className={highlight ? 'bg-[var(--green)] hover:bg-[var(--green-dark)] text-white font-semibold shadow-lg shadow-[rgba(15,184,159,.25)]' : ''}
-              >
-                <Link to={`/directorio/${app.slug}`} className="flex items-center gap-1.5">
-                  Ver ficha completa
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </Button>
-              {isInwout && (
-                <Button variant="ghost" size="sm" asChild >
-                  <a href="https://inwout.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
-                    Prueba gratis
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </Button>
-              )}
-            </div>
-          </div>
         </div>
+
+        <p className="ed-ink-2 mt-3 max-w-[68ch] line-clamp-3">{description}</p>
+
+        {facts.length > 0 && (
+          <p className="ed-mono ed-ink-2 text-[13px] mt-3">{facts.join(' · ')}</p>
+        )}
+
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <Link to={`/directorio/${app.slug}`} className="ed-link">
+            Ver ficha completa →
+          </Link>
+          {isInwout && (
+            <a href="https://inwout.com" target="_blank" rel="noopener noreferrer" className="ed-link">
+              Prueba gratis ↗
+            </a>
+          )}
+        </p>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -193,81 +96,54 @@ export default function RankingAppsFichaje() {
         jsonLd={jsonLd}
       />
 
-      <div style={{ background: 'var(--light)', minHeight: '100vh' }}>
-        {/* Header */}
-        <div
-          style={{
-            background: 'linear-gradient(135deg, #0A1628 0%, #0D2847 50%, #0A1628 100%)',
-            borderBottom: '1px solid rgba(15,184,159,.2)',
-          }}
-        >
-          <div className="max-w-4xl mx-auto px-4 py-12 md:py-16 text-center">
+      <div className="ed min-h-screen">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-24">
+          <header className="pb-10 sm:pb-14">
             <BreadcrumbNav
               items={[
                 { label: 'Inicio', href: '/' },
                 { label: '10 software de control horario comparados', href: '/ranking-apps-fichaje' },
               ]}
             />
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 mt-4 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl leading-[1.05] mt-8 max-w-[16ch]">
               10 software de control horario comparados
             </h1>
-            <p className="text-base md:text-lg" style={{ color: 'rgba(255,255,255,.6)' }}>
+            <p className="ed-ink-2 text-lg mt-5">
               Selección de apps del directorio FichajeEmpresas.es
             </p>
-            <p className="text-sm mt-3 font-medium" style={{ color: 'rgba(255,255,255,.85)' }}>
+            <p className="mt-2">
               El orden lo decide INWOUT, que aparece en esta lista.
             </p>
-          </div>
-        </div>
+          </header>
 
-        {/* Content */}
-        <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
-          {/* Ranking list */}
           {isLoading ? (
-            <div className="flex items-center justify-center py-20">
-              <Loader2 className="h-8 w-8 animate-spin" style={{ color: 'var(--green)' }} />
+            <div className="ed-rule-strong flex items-center py-16">
+              <Loader2 className="h-6 w-6 animate-spin ed-ink-3" aria-label="Cargando" />
             </div>
           ) : filtered.length === 0 ? (
-            <div
-              className="text-center py-12 rounded-[var(--radius)]"
-              style={{ background: 'var(--white)', border: '1px solid var(--border)' }}
-            >
-              <p style={{ color: 'var(--text-muted)' }}>
-                No hay apps que coincidan con este filtro.
-              </p>
-            </div>
+            <p className="ed-rule-strong ed-ink-2 py-10">
+              No hay apps que coincidan con este filtro.
+            </p>
           ) : (
-            <div className="flex flex-col gap-4">
+            <ol className="ed-rule-strong list-none m-0 p-0 [&>li:first-child]:border-t-0">
               {filtered.map(app => (
-                <RankingCard key={app.slug} app={app} />
+                <RankingRow key={app.slug} app={app} />
               ))}
-            </div>
+            </ol>
           )}
 
-          {/* Footer CTA */}
-          <div
-            className="mt-12 text-center p-8 rounded-[var(--radius)]"
-            style={{
-              background: 'var(--white)',
-              border: '1px solid var(--border)',
-            }}
-          >
-            <MessageSquare className="h-8 w-8 mx-auto mb-3" style={{ color: 'var(--green)' }} />
-            <h2 className="text-lg font-bold mb-2" style={{ color: 'var(--text)' }}>
-              ¿No encuentras tu app?
-            </h2>
-            <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
+          <section className="ed-rule-strong mt-4 pt-8">
+            <h2 className="text-2xl sm:text-3xl leading-tight">¿No encuentras tu app?</h2>
+            <p className="ed-ink-2 mt-2">
               Sugiere una app de fichaje y la añadiremos al directorio
             </p>
-            <Button asChild className="bg-[var(--green)] hover:bg-[var(--green-dark)] text-white">
-              <a href="mailto:hola@fichajeempresas.es?subject=Sugerir app de fichaje" className="flex items-center gap-2">
-                Sugiere una app
-                <ArrowRight className="h-4 w-4" />
+            <p className="mt-4">
+              <a href="mailto:hola@fichajeempresas.es?subject=Sugerir app de fichaje" className="ed-link">
+                Sugiere una app →
               </a>
-            </Button>
-          </div>
+            </p>
+          </section>
         </div>
-
       </div>
     </>
   );

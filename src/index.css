@@ -1199,3 +1199,49 @@
 .print-only {
   display: none;
 }
+
+/* ── Disseny editorial (.lovable/design.md). Prova pilot: només /ranking-apps-fichaje ── */
+.ed {
+  --ed-paper: 0 0% 100%;
+  --ed-ink: 220 25% 10%;
+  --ed-ink-2: 220 10% 32%;
+  --ed-ink-3: 220 8% 42%;
+  --ed-rule: 220 13% 86%;
+  --ed-accent: 170 84% 24%;
+  background: hsl(var(--ed-paper));
+  color: hsl(var(--ed-ink));
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ed, .ed * { font-family: 'IBM Plex Sans', system-ui, sans-serif !important; }
+.ed h1, .ed h2, .ed h3 {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif !important;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: hsl(var(--ed-ink));
+}
+.ed .ed-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+.ed .ed-ink-2 { color: hsl(var(--ed-ink-2)); }
+.ed .ed-ink-3 { color: hsl(var(--ed-ink-3)); }
+.ed .ed-rule-top { border-top: 1px solid hsl(var(--ed-rule)); }
+.ed .ed-rule-strong { border-top: 2px solid hsl(var(--ed-ink)); }
+.ed .ed-logo {
+  border: 1px solid hsl(var(--ed-rule));
+  border-radius: 2px;
+  background: hsl(var(--ed-paper));
+}
+.ed .ed-link {
+  color: hsl(var(--ed-ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--ed-rule));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
+}
+.ed .ed-link:hover { color: hsl(var(--ed-accent)); text-decoration-color: hsl(var(--ed-accent)); }
+.ed a:focus-visible { outline: 2px solid hsl(var(--ed-accent)); outline-offset: 3px; }
+.ed nav[aria-label="Breadcrumb"],
+.ed nav[aria-label="Breadcrumb"] span { color: hsl(var(--ed-ink-3)); }
