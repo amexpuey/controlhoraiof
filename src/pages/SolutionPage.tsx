@@ -65,7 +65,7 @@ export default function SolutionPage() {
     : screenshotUrl || ogImage || solution.img_url;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="rk-catalog rk-detail min-h-screen">
       <SEOHead
         title={`${solution.title} - Precios, funcionalidades y alternativas | FichajesEmpresas.es`}
         description={`Análisis completo de ${solution.title}: funcionalidades, precios y alternativas. Compara con INWOUT y otras soluciones de control horario.`}
@@ -73,19 +73,19 @@ export default function SolutionPage() {
         jsonLd={jsonLd}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="rk-container">
         <BreadcrumbNav items={[
           { label: 'Inicio', href: '/' },
           { label: 'Directorio', href: '/directorio' },
           { label: solution.title || '' },
         ]} />
 
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="rk-detail-layout">
           {/* Main content */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="rk-detail-main">
             {/* Screenshot hero */}
             {heroImage && (
-              <div className="rounded-xl overflow-hidden border border-border">
+              <div className="rk-detail-screenshot">
                 <img
                   src={heroImage}
                   alt={`Captura de pantalla de ${solution.title}`}
@@ -117,7 +117,7 @@ export default function SolutionPage() {
             )}
 
             {/* Features */}
-            <Card>
+            <Card className="rk-detail-panel">
               <CardHeader>
                 <CardTitle>Funcionalidades</CardTitle>
               </CardHeader>
@@ -127,7 +127,7 @@ export default function SolutionPage() {
             </Card>
 
             {/* Pricing */}
-            <Card>
+            <Card className="rk-detail-panel">
               <CardHeader>
                 <CardTitle>Precios</CardTitle>
               </CardHeader>
@@ -149,7 +149,7 @@ export default function SolutionPage() {
 
             {/* Quick comparison vs INWOUT */}
             {!isOwn && inwout && (
-              <Card>
+              <Card className="rk-detail-panel">
                 <CardHeader>
                   <CardTitle>Comparativa rápida: {solution.title} vs INWOUT</CardTitle>
                 </CardHeader>
@@ -187,12 +187,12 @@ export default function SolutionPage() {
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
-            <InwoutCTA variant="sidebar" />
+          <div className="rk-detail-sidebar">
+            <InwoutCTA variant="sidebar" className="rk-detail-cta" />
 
             {/* Compare links */}
             {!isOwn && (
-              <Card>
+              <Card className="rk-detail-panel">
                 <CardHeader>
                   <CardTitle className="text-sm">Comparar con</CardTitle>
                 </CardHeader>
@@ -209,8 +209,8 @@ export default function SolutionPage() {
         {/* Related solutions */}
         {related && related.length > 0 && (
           <div className="mt-12">
-            <h2 className="text-xl font-bold text-foreground mb-4">Soluciones relacionadas</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <h2 className="rk-related-title">Soluciones relacionadas</h2>
+            <div className="rk-list rk-related">
               {related.slice(0, 6).map(sol => (
                 <SolutionCard key={sol.id} solution={sol} />
               ))}

@@ -7,8 +7,8 @@ interface SolutionHeroProps {
 
 export function SolutionHero({ solution }: SolutionHeroProps) {
   return (
-    <div className="flex items-start gap-4">
-      <div className="w-16 h-16 rounded-xl bg-muted flex items-center justify-center overflow-hidden shrink-0">
+    <div className="rk-detail-hero">
+      <div className="rk-logo">
         {solution.logo_url ? (
           <img src={solution.logo_url} alt={solution.title} className="w-full h-full object-contain" />
         ) : (
@@ -16,7 +16,7 @@ export function SolutionHero({ solution }: SolutionHeroProps) {
         )}
       </div>
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground">{solution.title}</h1>
+        <h1 className="rk-detail-title">{solution.title}</h1>
         <div className="flex flex-wrap items-center gap-2 mt-2">
           {isOwnProduct(solution.slug) && <OwnProductBadge />}
           {isOwnProduct(solution.slug) && solution.is_free && <Badge className="bg-green-100 text-green-800 border-green-200">Gratis</Badge>}

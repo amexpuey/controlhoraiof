@@ -6,6 +6,7 @@ import { BreadcrumbNav } from '@/components/seo/BreadcrumbNav';
 import { Input } from '@/components/ui/input';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Link } from 'react-router-dom';
 
 
 export default function DirectoryPage() {
@@ -41,86 +42,84 @@ export default function DirectoryPage() {
 
       <AppHeader />
 
-      {/* Hero */}
-      <div className="hero">
-        <div className="container text-center py-6">
-          <div className="kicker mx-auto">
-            <span className="kicker-dot"></span>
-            Directorio 2026
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--dark-text)' }}>
-            Directorio de <span className="accent">Control Horario</span>
-          </h1>
-          <p className="lead max-w-2xl mx-auto mb-6">
-            Compara {data?.total ? `${data.total} ` : ''}soluciones de fichaje y control horario para empresas en España
-          </p>
-          <div className="max-w-2xl mx-auto">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5" style={{ color: 'var(--green)' }} />
-              <Input
-                type="text"
-                placeholder="Buscar por nombre, características, descripción..."
-                value={search}
-                onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-                className="pl-10 w-full bg-white/10 border-white/20 placeholder:text-white/40 focus:ring-[var(--green)]"
-                style={{ color: 'var(--dark-text)' }}
-              />
+      <div className="rk-catalog rk-directory">
+      <div className="rk-container">
+        <header className="rk-header">
+          <BreadcrumbNav items={[
+            { label: 'Inicio', href: '/' },
+            { label: 'Directorio' },
+          ]} />
+          <h1>Directorio de Control Horario</h1>
+          <p>Compara {data?.total ? `${data.total} ` : ''}soluciones de fichaje y control horario para empresas en España</p>
+        </header>
+        <div className="rk-section-bar">
+          <span>Todos los productos</span>
+          <Link to="/ranking-apps-fichaje" className="rk-link">Ver selección de 10 programas →</Link>
+        </div>
+        <div className="rk-layout">
+          <aside className="rk-sidebar" aria-label="Sobre el directorio">
+            <section>
+              <h2>Sobre el directorio</h2>
+              <p>Consulta la ficha de cada programa para conocer la información disponible.</p>
+            </section>
+            <section>
+              <h2>Quién edita</h2>
+              <p>INWOUT edita este directorio y decide el orden de relevancia. Su programa se identifica como producto propio.</p>
+              <Link to="/aviso-legal" className="rk-link">Aviso legal ↗</Link>
+            </section>
+          </aside>
+          <main className="rk-products" aria-label="Programas del directorio">
+            <div className="rk-directory-controls">
+              <div className="rk-search">
+                <Search className="h-5 w-5" aria-hidden="true" />
+                <Input
+                  type="text"
+                  aria-label="Buscar programas"
+                  placeholder="Buscar por nombre, características, descripción..."
+                  value={search}
+                  onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+                />
+              </div>
+              <select
+                aria-label="Ordenar programas"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                className="rk-select"
+              >
+                <option value="rank">Relevancia</option>
+                <option value="title">Nombre A-Z</option>
+              </select>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <BreadcrumbNav items={[
-          { label: 'Inicio', href: '/' },
-          { label: 'Directorio' },
-        ]} />
-
-
-        {/* Filters bar */}
-        <div className="flex flex-col md:flex-row gap-3 mt-6 mb-6">
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="h-10 px-3 rounded-[var(--radius-xs)] text-sm font-medium"
-            style={{ background: 'var(--white)', border: '1px solid var(--border)', color: 'var(--text)' }}
-          >
-            <option value="rank">Relevancia</option>
-            <option value="title">Nombre A-Z</option>
-          </select>
-
-        </div>
-
         {/* Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="rk-list">
             {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="h-56 animate-pulse rounded-xl" style={{ background: 'var(--surface-alt)' }} />
+              <div key={i} className="rk-card rk-placeholder" />
             ))}
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="rk-list">
               {data?.solutions.map(sol => (
                 <SolutionCard key={sol.id} solution={sol} />
               ))}
             </div>
 
             {data && data.totalPages > 1 && (
-              <div className="flex justify-center items-center gap-4 mt-8">
+              <div className="rk-pagination">
                 <button
-                  className="btn btn-outline"
+                  className="rk-secondary"
                   disabled={page <= 1}
                   onClick={() => setPage(p => p - 1)}
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Anterior
                 </button>
-                <span className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                <span className="rk-muted text-sm">
                   Página {page} de {data.totalPages}
                 </span>
                 <button
-                  className="btn btn-outline"
+                  className="rk-secondary"
                   disabled={page >= data.totalPages}
                   onClick={() => setPage(p => p + 1)}
                 >
@@ -131,6 +130,9 @@ export default function DirectoryPage() {
             )}
           </>
         )}
+          </main>
+        </div>
+      </div>
       </div>
     </div>
   );

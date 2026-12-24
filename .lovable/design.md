@@ -1,7 +1,7 @@
 # Disseny de FichajeEmpresas.es
 
 ## Abast
-Prova pilot només a `/ranking-apps-fichaje`. La resta de pàgines, el peu compartit i les eines incrustades a inwout.com queden com estan.
+Estil aplicat a `/ranking-apps-fichaje`, `/directorio` i `/directorio/:slug`. La resta de pàgines, el peu compartit i les eines publicades i incrustades a inwout.com queden com estan.
 
 ## Direcció
 El propietari ha rebutjat el disseny editorial anterior. La referència és la llista de programes de Capterra: directori pràctic, tipografia sans, columna lateral, fitxes amples amb contorn i accions visibles. Adaptar la composició, no copiar la marca, els textos o les valoracions de Capterra.

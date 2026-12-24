@@ -14,3 +14,8 @@
 - [x] Validar y convertir registros reales a Excel INWOUT, con pruebas de reglas
 - [x] Verificar descargas, flujo completo y ancho de 320 px
 - [ ] Publish (user action)
+
+## Disseny del directori
+- [x] Aplicar el disseny Capterra al directori i les targetes.
+- [x] Aplicar-lo a les fitxes de cada app sense canviar les dades.
+- [x] Comprovar escriptori i mòbil; confirmar que les eines iframe queden intactes.

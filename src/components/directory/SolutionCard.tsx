@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Check, ExternalLink, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { Database } from '@/integrations/supabase/types';
-import { OwnProductBadge, isOwnProduct } from '@/components/OwnProductBadge';
-import { trackSolutionClick, trackExternalLinkClick } from '@/lib/analytics';
+import { isOwnProduct } from '@/components/OwnProductBadge';
+import { trackExternalLinkClick } from '@/lib/analytics';
 
 type Company = Database['public']['Tables']['companies']['Row'];
 
@@ -33,80 +32,40 @@ export function SolutionCard({ solution }: SolutionCardProps) {
   const featureKeys = Object.keys(featureLabels) as (keyof typeof featureLabels)[];
   const activeFeatures = featureKeys.filter(k => (solution as Record<string, unknown>)[k]);
 
-  // Regular card (non-promoted)
   return (
-    <div
-      className="group relative overflow-hidden rounded-[var(--radius)] transition-all"
-      style={{
-        background: 'var(--white)',
-        border: '1px solid var(--border)',
-      }}
-      onMouseEnter={e => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'var(--green)';
-        (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-        (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 28px -6px rgba(15,184,159,.10)';
-      }}
-      onMouseLeave={e => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)';
-        (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
-        (e.currentTarget as HTMLElement).style.boxShadow = 'none';
-      }}
-    >
-      <div className="p-5">
-        <div className="flex items-start gap-3 mb-3">
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 overflow-hidden" style={{ background: 'var(--surface-alt)' }}>
+    <article className="rk-card">
+      <div className="rk-card-body">
+        <div className="rk-card-heading">
+          <div className="rk-logo">
             {solution.logo_url && solution.logo_url !== '/placeholder.svg' ? (
-              <img src={solution.logo_url} alt={solution.title} className="w-full h-full object-contain" loading="lazy" />
-            ) : (
-              <Clock className="h-5 w-5" style={{ color: 'var(--green)' }} />
-            )}
+              <img src={solution.logo_url} alt="" loading="lazy" />
+            ) : <Clock className="h-7 w-7 rk-muted" aria-hidden="true" />}
           </div>
-          <div className="min-w-0 flex-1">
-            <Link to={`/directorio/${solution.slug}`} className="font-semibold transition-colors line-clamp-1" style={{ color: 'var(--text)' }}>
-              {solution.title}
-            </Link>
-            <div className="flex items-center gap-2 mt-0.5">
-              {isInwout && <OwnProductBadge />}
-              {isInwout && solution.is_free && (
-                <span className="text-[10px] px-1.5 py-0 rounded-full font-medium" style={{ background: 'var(--green-bg)', color: 'var(--green-dark)' }}>Gratis</span>
-              )}
-            </div>
+          <div className="rk-product-name">
+            <p className="rk-position">Software de control horario</p>
+            <h3><Link to={`/directorio/${solution.slug}`}>{solution.title}</Link></h3>
+            {isInwout && <p className="rk-status">Nuestro producto{solution.is_free && ' · Gratis'}</p>}
           </div>
+          <Link to={`/directorio/${solution.slug}`} className="rk-action">Ver ficha <span aria-hidden="true">→</span></Link>
         </div>
-
-        <p className="text-sm line-clamp-2 mb-3 min-h-[2.5rem]" style={{ color: 'var(--text-secondary)' }}>
-          {solution.description}
-        </p>
-
+        <p className="rk-description">{solution.description}</p>
         {activeFeatures.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-3">
-            {activeFeatures.slice(0, 4).map(f => (
-              <span key={f} className="inline-flex items-center gap-0.5 text-[11px] px-1.5 py-0.5 rounded" style={{ background: 'var(--surface-alt)', color: 'var(--text-secondary)' }}>
-                <Check className="h-3 w-3" style={{ color: 'var(--green)' }} />
-                {featureLabels[f]}
-              </span>
-            ))}
-            {activeFeatures.length > 4 && (
-              <span className="text-[11px] px-1.5 py-0.5" style={{ color: 'var(--text-muted)' }}>
-                +{activeFeatures.length - 4} más
-              </span>
-            )}
+          <div className="rk-facts">
+            <p className="rk-label">Datos disponibles</p>
+            <p>{activeFeatures.slice(0, 4).map(f => featureLabels[f]).join(' · ')}
+              {activeFeatures.length > 4 && <span className="rk-muted"> · +{activeFeatures.length - 4} más</span>}
+            </p>
           </div>
         )}
-
-        <div className="flex items-center gap-2 mt-auto">
-          <Button variant="outline" size="sm" asChild className="flex-1">
-            <Link to={`/directorio/${solution.slug}`}>Ver ficha</Link>
-          </Button>
-          {solution.url && (
-            <Button variant="ghost" size="sm" asChild>
-              <a href={solution.redirect_url || solution.url} target="_blank" rel="noopener noreferrer" onClick={() => trackExternalLinkClick(solution.slug || '', solution.title, solution.redirect_url || solution.url || '')}>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            </Button>
-          )}
-        </div>
       </div>
-    </div>
+      <div className="rk-card-footer">
+        <Link to={`/directorio/${solution.slug}`} className="rk-link">Información del producto</Link>
+        {solution.url && (
+          <a href={solution.redirect_url || solution.url} target="_blank" rel="noopener noreferrer" className="rk-link" onClick={() => trackExternalLinkClick(solution.slug || '', solution.title, solution.redirect_url || solution.url || '')}>
+            Visitar web <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
